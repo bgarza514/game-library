@@ -7,3 +7,13 @@
    The library version: projects/library_example/queries/list.sql
    Write your SQL below this comment. */
 
+-- show each game with the studio name, ordered by the newest releases first.
+SELECT
+    g.game_id AS id,
+    g.title AS "Game",
+    s.studio_name AS "Studio",
+    g.release_year AS "Release Year",
+    g.genre AS "Genre"
+FROM games g
+JOIN studios s ON s.studio_id = g.studio_id
+ORDER BY g.release_year DESC;

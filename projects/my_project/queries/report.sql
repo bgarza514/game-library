@@ -6,3 +6,10 @@
    The library version: projects/library_example/queries/report.sql
    Write your SQL below this comment. */
 
+-- Count the number of gammes in each genre.
+SELECT
+    g.genre AS "Genre",
+    COUNT(*) AS "Number of Games"
+FROM games
+GROUP BY genre
+ORDER BY COUNT(*) DESC;

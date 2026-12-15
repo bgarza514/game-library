@@ -7,3 +7,6 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+-- Add a new game to the library.
+INSERT INTO games (title, release_year, genre, studio_id)
+VALUES (:title, :release_year, :genre, :studio_id);

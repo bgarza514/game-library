@@ -10,3 +10,16 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 
+-- Search for games by the title, genre, or studio name.
+SELECT
+    g.game_id AS id,
+    g.title AS "Game",
+    s.studio_name AS "Studio",
+    g.release_year AS "Release Year",
+    g.genre AS "Genre"
+FROM games g
+JOIN studios s ON s.studio_id = g.studio_id
+WHERE g.title LIKE '%' || :term || '%'
+   OR g.genre LIKE '%' || :term || '%'
+   OR s.studio_name LIKE '%' || :term || '%'
+ORDER BY g.title;

@@ -22,3 +22,48 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+-- Create the studios table to store information about game studios.
+CREATE TABLE studios (
+    studio_id INTEGER PRIMARY KEY,
+    studio_name TEXT NOT NULL,
+    country TEXT
+);
+
+-- Create the games table to store information about video games.
+CREATE TABLE games (
+    game_id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    release_year INTEGER,
+    genre TEXT,
+    studio_id INTEGER,
+    FOREIGN KEY (studio_id) REFERENCES studios(studio_id)
+);
+
+-- Create the play_sessions table to record the game play sessions.
+CREATE TABLE play_sessions (
+    session_id INTEGER PRIMARY KEY,
+    game_id INTEGER,
+    played_on TEXT,
+    hours_played REAL,
+    FOREIGN KEY (game_id) REFERENCES games(game_id) 
+);
+
+-- Create a catalog of games with their studio manes.
+CREATE VIEW game_catalog AS
+SELECT
+    g.game_id,
+    g.title,
+    s.studio_name AS studio_name,
+    s.country AS studio_country,
+    g.release_year,
+    g.genre
+FROM games g
+JOIN studios s ON s.studio_id = g.studio_id;
+-- Avoic adding a game with a future release year.
+CREATE TRIGGER check_game_release_year
+BEFORE INSERT ON games
+FOR EACH ROW
+WHEN NEW.release_year > CAST(strftime('%Y', 'now') AS INTEGER)
+BEGIN
+    SELECT RAISE(ABORT, 'Release year cannot be in the future.');
+END;  

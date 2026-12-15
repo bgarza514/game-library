@@ -6,3 +6,11 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+-- Show the play sessions for one game.
+SELECT
+    ps.session_id AS id,
+    ps.played_on AS "Played On",
+    ps.hours_played AS "Hours Played"
+FROM play_sessions ps
+WHERE ps.game_id = :id
+ORDER BY ps.played_on DESC;
