@@ -2,7 +2,7 @@
 
 > **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
 
-**Live site:** https://your-app-name.onrender.com
+**Live site:** https://game-library-xcj7.onrender.com
 **Built by:** Branden Garza, CIS 4720
 
 One or two sentences about what your site keeps track of and who would use it.
@@ -13,9 +13,9 @@ One or two sentences about what your site keeps track of and who would use it.
 
 | Table | What one row is |
 |---|---|
-| table_one | ... |
-| table_two | ... |
-| table_three | ... |
+| Studios | A video game developmemnt studio with the name and country |
+| games | a video game with the title, release year, genre, and studio.|
+| play_sessions| play sessions for a game, with the date and hours played. |
 
 ---
 
